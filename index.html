@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>الدارجة — Prédication</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap');
+
+  :root{
+    --navy:#14243f;
+    --navy-deep:#0e1b30;
+    --navy-soft:#1d3357;
+    --cream:#f7f2e6;
+    --cream-card:#fbf8f0;
+    --gold:#c5a052;
+    --gold-light:#dcc189;
+    --gold-dim:#9c814a;
+    --ink:#22293a;
+    --muted:#6b6a5f;
+    --line:rgba(197,160,82,.28);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--navy);
+    color:var(--ink);
+    line-height:1.6;
+    padding-bottom:60px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:
+      radial-gradient(circle at 80% -10%, rgba(197,160,82,.18), transparent 55%),
+      linear-gradient(160deg,var(--navy-deep),var(--navy-soft));
+    color:var(--cream);
+    padding:46px 24px 38px;
+    text-align:center;
+    border-bottom:2px solid var(--gold);
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(197,160,82,.07) 1px, transparent 1px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .kicker{
+    font-size:11px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold-light);font-weight:600;margin-bottom:14px;
+  }
+  header h1{
+    font-family:'Tajawal',sans-serif;font-weight:700;
+    font-size:clamp(34px,9vw,52px);color:var(--cream);line-height:1.1;
+  }
+  header .sub{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:clamp(17px,4.5vw,22px);color:var(--gold-light);
+    margin-top:8px;letter-spacing:.01em;
+  }
+  .tagline{
+    max-width:520px;margin:18px auto 0;font-size:13.5px;
+    color:rgba(247,242,230,.72);line-height:1.55;
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    position:sticky;top:0;z-index:30;
+    background:rgba(14,27,48,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:11px 14px;
+    display:flex;gap:8px;align-items:center;
+    flex-wrap:wrap;justify-content:center;
+  }
+  .nav-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .pill{
+    font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;
+    color:var(--gold-light);background:transparent;
+    border:1px solid var(--line);border-radius:40px;
+    padding:6px 13px;cursor:pointer;transition:all .2s;white-space:nowrap;
+  }
+  .pill:hover{border-color:var(--gold);color:var(--cream)}
+  .pill.on{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);font-weight:600}
+
+  .study-toggle{
+    display:flex;align-items:center;gap:7px;font-size:12px;
+    color:var(--gold-light);cursor:pointer;user-select:none;
+    border:1px solid var(--line);border-radius:40px;padding:6px 13px;
+    transition:all .2s;
+  }
+  .study-toggle:hover{border-color:var(--gold)}
+  .study-toggle.on{background:rgba(197,160,82,.16);color:var(--cream);border-color:var(--gold)}
+  .switch{
+    width:30px;height:16px;border-radius:20px;background:rgba(197,160,82,.3);
+    position:relative;transition:.2s;flex-shrink:0;
+  }
+  .study-toggle.on .switch{background:var(--gold)}
+  .switch::after{
+    content:"";position:absolute;width:12px;height:12px;border-radius:50%;
+    background:var(--cream);top:2px;left:2px;transition:.2s;
+  }
+  .study-toggle.on .switch::after{left:16px}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:760px;margin:0 auto;padding:30px 18px}
+
+  .section{margin-bottom:46px;scroll-margin-top:120px}
+  .section-head{
+    display:flex;align-items:baseline;gap:12px;
+    margin-bottom:6px;padding-bottom:0;
+  }
+  .section-num{
+    font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;
+    color:var(--gold);line-height:1;opacity:.85;
+  }
+  .section-title{
+    font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;
+    color:var(--cream);line-height:1.1;
+  }
+  .section-desc{
+    color:rgba(247,242,230,.6);font-size:13.5px;
+    margin:4px 0 22px 52px;max-width:560px;line-height:1.55;
+  }
+  @media(max-width:520px){.section-desc{margin-left:0}}
+
+  /* ---------- PHRASE CARD ---------- */
+  .card{
+    background:var(--cream-card);
+    border-radius:14px;padding:20px 20px 16px;margin-bottom:16px;
+    border:1px solid rgba(0,0,0,.04);
+    box-shadow:0 10px 30px -16px rgba(0,0,0,.5);
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(var(--gold),var(--gold-dim));
+  }
+  .card-label{
+    display:inline-block;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;font-weight:600;color:var(--gold-dim);
+    margin-bottom:12px;
+  }
+  .card-label.cue{
+    background:var(--navy);color:var(--gold-light);
+    padding:3px 9px;border-radius:5px;letter-spacing:.08em;
+  }
+  .arabic{
+    font-family:'Tajawal',sans-serif;font-weight:500;
+    font-size:clamp(21px,5.5vw,27px);color:var(--navy);
+    direction:rtl;text-align:right;line-height:1.7;margin-bottom:12px;
+  }
+  .translit{
+    font-family:'DM Sans',sans-serif;font-size:15px;font-style:italic;
+    color:var(--navy-soft);font-weight:500;margin-bottom:9px;
+    letter-spacing:.005em;
+  }
+  .meaning{
+    font-family:'Cormorant Garamond',serif;font-size:18px;
+    color:var(--muted);line-height:1.45;
+  }
+  .meaning::before{content:"“";color:var(--gold);font-size:20px}
+  .meaning::after{content:"”";color:var(--gold);font-size:20px}
+
+  /* study mode hides translit + meaning */
+  body.study .translit,
+  body.study .meaning{
+    filter:blur(6px);opacity:.55;transition:.2s;cursor:pointer;user-select:none;
+  }
+  body.study .card.revealed .translit,
+  body.study .card.revealed .meaning{filter:none;opacity:1}
+
+  .learned-btn{
+    position:absolute;top:16px;right:16px;
+    width:26px;height:26px;border-radius:50%;
+    border:1.5px solid var(--gold-dim);background:transparent;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:.2s;color:transparent;font-size:14px;
+  }
+  .learned-btn:hover{border-color:var(--gold)}
+  .card.done .learned-btn{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+  .card.done{opacity:.72}
+  .card.done .arabic{color:var(--navy-soft)}
+
+  /* ---------- VERSES ---------- */
+  .theme-head{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:19px;color:var(--gold-light);
+    margin:22px 0 10px;padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .theme-head:first-of-type{margin-top:4px}
+  .verse{
+    background:var(--cream-card);border-radius:12px;
+    padding:15px 17px;margin-bottom:11px;
+    box-shadow:0 8px 24px -18px rgba(0,0,0,.5);
+    border-left:4px solid var(--gold);
+  }
+  .verse-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+  .verse-ref{font-weight:600;font-size:14px;color:var(--navy);letter-spacing:.01em}
+  .verse-arref{font-family:'Tajawal',sans-serif;font-size:17px;color:var(--gold-dim);direction:rtl}
+  .verse-point{font-family:'Cormorant Garamond',serif;font-size:17.5px;color:var(--ink);line-height:1.4}
+  .verse-use{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45}
+  .verse-use b{color:var(--gold-dim);font-weight:600}
+
+  /* ---------- CHECKLIST ---------- */
+  .check-group{margin-bottom:12px}
+  .check-group-title{
+    font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold-light);
+    font-weight:600;margin:20px 0 9px;display:flex;align-items:center;gap:10px;
+  }
+  .check-group-title::before{content:"";width:20px;height:2px;background:var(--gold)}
+  .check-item{
+    display:flex;align-items:flex-start;gap:11px;background:var(--cream-card);
+    border-radius:10px;padding:11px 14px;margin-bottom:7px;cursor:pointer;
+    box-shadow:0 8px 22px -18px rgba(0,0,0,.5);transition:.15s;
+  }
+  .check-item:hover{transform:translateX(2px)}
+  .check-item .box{
+    width:22px;height:22px;border-radius:6px;border:1.5px solid var(--gold-dim);
+    display:flex;align-items:center;justify-content:center;color:transparent;
+    font-size:13px;flex-shrink:0;transition:.15s;margin-top:1px;
+  }
+  .check-item.checked .box{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+  .check-item.checked{opacity:.6}
+  .check-item .txt{font-family:'DM Sans',sans-serif;font-size:14.5px;color:var(--ink);line-height:1.4}
+  .check-item .txt b{color:var(--navy);font-weight:600}
+  .check-item.checked .txt{text-decoration:line-through;text-decoration-color:var(--gold-dim)}
+
+  /* ---------- NOTE BOX ---------- */
+  .note{
+    background:linear-gradient(150deg,var(--navy-soft),var(--navy-deep));
+    border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin-bottom:16px;color:rgba(247,242,230,.85);
+    font-size:14px;line-height:1.6;
+  }
+  .note b{color:var(--gold-light);font-weight:600}
+  .note .ar{font-family:'Tajawal',sans-serif;font-size:17px;color:var(--cream)}
+
+  /* ---------- PRONUNCIATION GRID ---------- */
+  .sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .sound{
+    background:var(--cream-card);border-radius:12px;padding:14px 15px;
+    box-shadow:0 8px 22px -16px rgba(0,0,0,.5);
+  }
+  .sound .glyph{
+    font-family:'Tajawal',sans-serif;font-size:34px;color:var(--gold-dim);
+    float:right;line-height:1;
+  }
+  .sound .sym{font-weight:600;font-size:15px;color:var(--navy);font-style:italic}
+  .sound .how{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;color:rgba(247,242,230,.45);font-size:12px;
+    padding:30px 20px 10px;max-width:560px;margin:0 auto;line-height:1.6;
+  }
+  footer .ar{font-family:'Tajawal',sans-serif;color:var(--gold-light);font-size:15px}
+
+  .progress-wrap{
+    max-width:760px;margin:0 auto;padding:0 18px 4px;
+  }
+  .progress-txt{font-size:11.5px;color:var(--gold-light);text-align:center;margin-top:14px}
+
+  @media print{
+    .controls,.learned-btn{display:none}
+    body{background:#fff}
+    .card,.sound{box-shadow:none;border:1px solid #ddd}
+    body.study .translit,body.study .meaning{filter:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Service du Royaume · Alger</div>
+  <h1>الدارجة في الخدمة</h1>
+  <div class="sub">Ed-darija fi el-khedma — Le darija dans la prédication</div>
+  <p class="tagline">Phrases prêtes à l'emploi pour le porte-à-porte et le témoignage informel auprès des frères et sœurs arabophones. Apprends-les comme des blocs : tu ne resteras plus jamais bloquée après « bonjour ».</p>
+</header>
+
+<div class="controls">
+  <div class="nav-pills" id="navPills"></div>
+  <div class="study-toggle" id="studyToggle" onclick="toggleStudy()">
+    <span class="switch"></span><span>Mode révision</span>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-txt" id="progressTxt"></div>
+</div>
+
+<main id="content"></main>
+
+<footer>
+  <p class="ar">بالتوفيق في الخدمة</p>
+  <p style="margin-top:8px">Fais relire la prononciation par quelqu'un de la congrégation qui parle le darija algérien — l'accent et la lettre <b style="color:var(--gold-light)">ق</b> changent d'une région à l'autre, et l'entendre une fois vaut dix lectures.</p>
+</footer>
+
+<script>
+/* ============ CONTENT ============ */
+const DATA = [
+  {
+    id:"approche",
+    title:"L'approche",
+    desc:"Le principe avant les phrases : ne fais pas de la Bible la porte d'entrée, mais la destination. Commence sur un terrain commun — un seul Dieu, son dessein, l'espérance — et demande ce que la personne pense, au lieu d'annoncer ce que tu viens lui dire.",
+    notes:[
+      "Le mot qui porte tout : <span class='ar'>نحترم</span> <b>(nahterem — « je respecte »)</b>. Dis-le, et pense-le vraiment. Les interlocuteurs musulmans sentent tout de suite si le respect est sincère ou commercial.",
+      "Termine chaque ouverture par <b>une question</b>, puis <b>tais-toi</b>. Le silence est ce qui invite la personne à parler. C'est aussi ce qui t'empêche de te retrouver bloquée.",
+      "Ne débats jamais sur le pas de la porte. Une discussion gagnée à la porte fait perdre la personne. Reconnais le point de vue, puis reviens à ta question."
+    ]
+  },
+  {
+    id:"sons",
+    title:"Les sons difficiles",
+    desc:"Cinq lettres n'existent pas en français. Maîtrise-les d'abord — tout le reste devient lisible.",
+    sounds:[
+      {g:"ع", s:"3", h:"Un « a » serré venu du fond de la gorge, comme un léger raclement contraint."},
+      {g:"ح", s:"H", h:"Un « h » soufflé, plus profond que le h anglais. Souffle chaud sur une vitre."},
+      {g:"خ", s:"kh", h:"Comme la « jota » espagnole ou le « ch » allemand de Bach. On racle."},
+      {g:"غ", s:"gh", h:"Comme le « r » français grasseyé / un gargarisme léger."},
+      {g:"ق", s:"q / g", h:"Un « k » très en arrière. En darija algérien, souvent prononcé « g » dur !"}
+    ]
+  },
+  {
+    id:"survie",
+    title:"Kit de survie",
+    desc:"À apprendre AVANT tout le reste. Ce qui se passe juste après ton ouverture : la personne répond vite, tu es perdue. Ces phrases te sauvent — et comme tu apprends vraiment, les dire crée de la chaleur au lieu de casser l'échange.",
+    cards:[
+      {
+        label:"Désamorce tout",
+        ar:"سامحني، مازلت نتعلم الدارجة.",
+        tr:"Samahni, mazal net3allem ed-darija.",
+        me:"Pardonne-moi, j'apprends encore le darija. (à dire avec le sourire — ça désarme instantanément)"
+      },
+      {
+        label:"Fais répéter",
+        ar:"ما فهمتش، تقدر تعاود بشوية؟",
+        tr:"Ma fhemtsh, teqder t3awed beshwiya ?",
+        me:"Je n'ai pas compris, peux-tu répéter doucement ?"
+      },
+      {
+        label:"Bascule en français",
+        ar:"تهدر بالفرنسية؟",
+        tr:"Tehder bel-fransiya ?",
+        me:"Parles-tu français ? (ton filet de sécurité à Paris — beaucoup diront oui)"
+      },
+      {
+        label:"Rends-lui la parole",
+        ar:"واش رأيك؟ واش راك تشوف؟",
+        tr:"Wash ra'yek ? Wash rak tchouf ?",
+        me:"Qu'en penses-tu ? Comment vois-tu les choses ?"
+      },
+      {
+        label:"Vérifie qu'on te suit",
+        ar:"فهمت عليّا؟",
+        tr:"Fhemt 3liyya ?",
+        me:"Tu m'as comprise ?"
+      }
+    ]
+  },
+  {
+    id:"portes",
+    title:"Ouvertures — porte-à-porte",
+    desc:"Deux ouvertures bâties sur le terrain commun. Salut chaleureux → point commun → question sur Dieu ou l'avenir, jamais sur l'Écriture.",
+    cards:[
+      {
+        label:"Ouverture · foi partagée",
+        ar:"السلام عليكم. سميتي Jerzay، نسكن قريب. راني نهدر مع الناس على حاجة كلنا نتفقو عليها — بلي ربي واحد وعندو هدف للبشر. حبيت نسقسيك: علاش ربي خلا العالم فيه كل هذا الألم؟",
+        tr:"Es-salamu 3alikum. Smiti Jerzay, neskon qrib. Rani nehder m3a en-nas 3la haja kelna netfaqou 3liha — beli Rabbi wahed w-3andou hadaf lel-bashar. Habbit nsaqsik : 3lash Rabbi khella el-3alam fih kol hada el-alam ?",
+        me:"Paix sur toi. Je m'appelle Jerzay, j'habite tout près. Je parle aux gens d'une chose sur laquelle nous sommes tous d'accord — que Dieu est unique et a un dessein pour les humains. Je voulais te demander : pourquoi penses-tu que Dieu a laissé le monde avec toute cette souffrance ?"
+      },
+      {
+        label:"Ouverture · avenir & espérance",
+        ar:"صباح الخير، سامحني نزعجك. سميتي Jerzay. راني نسقسي الناس سؤال: واش تعتقد بلي الدنيا تقدر تولي خير، ولا راهي غير تخرب؟ كلنا نتمناو مستقبل أحسن لولادنا — حبيت نعرف رأيك.",
+        tr:"Sbah el-khir, samahni nez3jek. Smiti Jerzay. Rani nsaqsi en-nas su'al : wash ta3taqed beli ed-denya teqder twelli khir, wella rahi ghir tekhrab ? Kelna netmennaw mustaqbal ahsen l-wladna — habbit na3ref ra'yek.",
+        me:"Bonjour, pardonne-moi de te déranger. Je m'appelle Jerzay. Je pose une question aux gens : crois-tu que le monde peut devenir meilleur, ou qu'il ne fera qu'empirer ? Nous espérons tous un avenir meilleur pour nos enfants — je voulais connaître ton avis."
+      }
+    ]
+  },
+  {
+    id:"pont",
+    title:"Le pont vers l'Écriture",
+    desc:"Seulement quand la conversation est chaleureuse et que la personne parle. Présente la Bible comme un héritage commun, à travers les prophètes que vous honorez tous les deux — jamais « mon livre contre ton livre ».",
+    cards:[
+      {
+        label:"Transition douce",
+        ar:"هذا بالضبط واش حبيت نهدر عليه — نقدر نوريك؟",
+        tr:"Hada bi-d-dabt wash habbit nehder 3lih — neqder nwarrik ?",
+        me:"C'est exactement ce dont je voulais parler — puis-je te montrer ?"
+      },
+      {
+        label:"Par les prophètes communs",
+        ar:"في الكتاب المقدس، نفس الأنبياء اللي تعرفهم — إبراهيم، موسى، نوح — هدرو على هذا الموضوع. تحب نوريك واش قالو؟",
+        tr:"Fi el-kitab el-muqaddas, nefs el-anbiya' elli ta3refhom — Ibrahim, Musa, Nuh — hedrou 3la hada el-mawdou3. Thebb nwarrik wash qalou ?",
+        me:"Dans la Bible, les mêmes prophètes que tu connais — Abraham, Moïse, Noé — ont parlé de ce sujet. Veux-tu que je te montre ce qu'ils ont dit ?"
+      }
+    ]
+  },
+  {
+    id:"objections",
+    title:"Réponses aux objections",
+    desc:"Garde-les prêtes avant de frapper. L'objection ne te surprendra pas comme « bonjour » le faisait. Toujours : reconnaître, ne jamais débattre, revenir à une question.",
+    cards:[
+      {
+        cue:"« La Bible a été falsifiée »",
+        ar:"نفهمك مليح، بزاف ناس يحسو هكذا ونحترم رأيك. أنا ما جيتش نقنعك بلي الكتاب صحيح ولا لا. نحب برك نوريك فكرة وحدة وانت تحكم بعقلك. ماشي لازم تقبل، برك تفكر فيها.",
+        tr:"Nefhemek mlih, bezzaf nas yehessou hakdha w-nahterem ra'yek. Ana ma jitsh neqne3ek beli el-kitab sahih wella la. Nhebb berk nwarrik fikra wahda w-enta tehkem b-3aqlek. Machi lazem teqbel, berk tfekker fiha.",
+        me:"Je te comprends bien, beaucoup ressentent cela et je respecte ton avis. Je ne suis pas là pour te convaincre que la Bible est exacte ou non. Je veux juste te montrer une idée, et tu jugeras avec ta propre raison. Tu n'es pas obligé d'accepter — réfléchis-y seulement."
+      },
+      {
+        cue:"« Nous avons déjà la révélation finale »",
+        ar:"هذا شيء زين بلي عندك إيمان قوي، نحترمه بزاف. أنا ما جيتش ننافس على هذا. الأنبياء القدماء — نوح، إبراهيم، موسى — انت تعظمهم وأنا تاني. حبيت برك نشارك واش هدرو عليه.",
+        tr:"Hada chi zin beli 3andek iman qawi, nahtermou bezzaf. Ana ma jitsh nnafes 3la hada. El-anbiya' el-qudama — Nuh, Ibrahim, Musa — enta t3adhamhom w-ana tani. Habbit berk ncharek wash hedrou 3lih.",
+        me:"C'est bien que tu aies une foi forte, je la respecte beaucoup. Je ne viens pas rivaliser là-dessus. Les anciens prophètes — Noé, Abraham, Moïse — tu les honores et moi aussi. Je voulais seulement partager ce dont ils ont parlé."
+      },
+      {
+        cue:"« Tu essaies de me convertir ? »",
+        ar:"لا، والله ما جيت نبدل دينك — هذا بيناتك وبين ربي، ماشي خدمتي. جيت نشارك فكرة ونعرف رأيك، حيت أنا تاني نتعلم منك. إذا تحب نهدرو، زين؛ وإذا لا، نحترم وقتك ونمشي.",
+        tr:"La, wallah ma jit nbeddel dinek — hada binatek w-bin Rabbi, machi khedmeti. Jit ncharek fikra w-na3ref ra'yek, hit ana tani net3allem mennek. Idha thebb nehedrou, zin ; w-idha la, nahterem waqtek w-nemshi.",
+        me:"Non, je le jure, je ne viens pas changer ta religion — ça, c'est entre toi et Dieu, ce n'est pas mon rôle. Je viens partager une idée et connaître ton avis, car j'apprends de toi aussi. Si tu veux parler, tant mieux ; sinon, je respecte ton temps et je m'en vais."
+      }
+    ]
+  },
+  {
+    id:"cloture",
+    title:"Conclure & revenir",
+    desc:"Tu as l'ouverture et le pont — mais la visite retour est là où tout se joue vraiment dans cette œuvre. Pars toujours en bons termes, et ouvre la porte d'un retour.",
+    cards:[
+      {
+        label:"Sortie chaleureuse",
+        ar:"شكراً بزاف، هدرة زينة. بالتوفيق ليك ولعائلتك.",
+        tr:"Shukran bezzaf, hadra zina. Bet-tawfiq lik w-l-3a'iltek.",
+        me:"Merci beaucoup, belle conversation. Que tout aille bien pour toi et ta famille."
+      },
+      {
+        label:"Demande à revenir",
+        ar:"نقدر نولي مرة أخرى نكملو هدرتنا؟",
+        tr:"Neqder nwelli marra okhra nkemlou hadretna ?",
+        me:"Puis-je revenir une autre fois pour continuer notre conversation ?"
+      },
+      {
+        label:"Fixe un moment",
+        ar:"وقتاش يناسبك؟ الصباح ولا العشية؟",
+        tr:"Waqtash ynasbek ? Es-sbah wella el-3shiya ?",
+        me:"Quel moment te convient ? Le matin ou l'après-midi ?"
+      },
+      {
+        label:"Laisse de quoi réfléchir",
+        ar:"نخليلك هاذي، تقراها وقت تحب، ونرجعلك نسقسيك واش بان ليك.",
+        tr:"Nkhellilek hadi, teqraha waqt thebb, w-nerja3lek nsaqsik wash ban lik.",
+        me:"Je te laisse ceci, lis-le quand tu veux, et je reviendrai te demander ce qui t'a marqué."
+      }
+    ]
+  },
+  {
+    id:"informel",
+    title:"Témoignage informel",
+    desc:"Hors du porte-à-porte : à la caisse, dans le bus, avec un voisin. Ta situation réelle — tu apprends le darija — est la meilleure entrée en matière qui soit : sincère et désarmante.",
+    cards:[
+      {
+        label:"L'apprenante (ta vraie situation)",
+        ar:"راني نتعلم الدارجة باش نهدر مع الناس — تقدر تعاوني شوية؟ نتعلمها حيت نحب نهدر على ربي ووعوده مع كل واحد بلغتو.",
+        tr:"Rani net3allem ed-darija bash nehder m3a en-nas — teqder t3awenni chwiya ? Net3allemha hit nhebb nehder 3la Rabbi w-w3oudou m3a kol wahed b-loghtou.",
+        me:"J'apprends le darija pour parler avec les gens — peux-tu m'aider un peu ? Je l'apprends parce que j'aime parler de Dieu et de ses promesses avec chacun dans sa langue."
+      },
+      {
+        label:"Commentaire sur l'époque",
+        ar:"الدنيا صعيبة هذي الأيام، ماشي؟ نتفكر بزاف كيفاش راح تولي للجيل الجاي. انت واش تشوف؟",
+        tr:"Ed-denya s3iba hadi el-ayyam, machi ? Netfekker bezzaf kifash rah twelli lel-jil el-jay. Enta wash tchouf ?",
+        me:"La vie est dure ces temps-ci, n'est-ce pas ? Je pense beaucoup à ce qu'elle deviendra pour la génération suivante. Et toi, qu'en penses-tu ?"
+      },
+      {
+        label:"Offre discrète",
+        ar:"عندي حاجة تقرا، مجانية، على مستقبل أحسن. تحب نعطيك، ولا نوريك موقع فيه كل شي بلغتك؟",
+        tr:"3andi haja teqra, majaniyya, 3la mustaqbal ahsen. Thebb na3tik, wella nwarrik mawqe3 fih kol chi b-loghtek ?",
+        me:"J'ai quelque chose à lire, gratuit, sur un avenir meilleur. Veux-tu que je te le donne, ou que je te montre un site où tout est dans ta langue ?"
+      }
+    ]
+  },
+  {
+    id:"versets",
+    title:"Versets prêts",
+    desc:"Classés par la question qu'ils répondent, pour ne pas feuilleter quand quelqu'un se penche vers toi. Le sens est résumé ici dans mes mots — lis le texte exact en arabe depuis JW Library, dans la traduction où tu prêches, pour que ça corresponde à ce que tu diras à voix haute.",
+    cards:[
+      {label:"Introduire un verset",ar:"اسمع واش يقول الكتاب المقدس هنا.",tr:"Sma3 wash yqoul el-kitab el-muqaddas hna.",me:"Écoute ce que dit la Bible ici."},
+      {label:"Lire ensemble",ar:"راه مكتوب هنا، اقرا معايا شوية.",tr:"Rah mektoub hna, eqra m3aya chwiya.",me:"C'est écrit ici, lis un peu avec moi."},
+      {label:"Demander sa réaction",ar:"هاذ الكلام، واش توحي ليك؟",tr:"Had el-kalam, wash tewhi lik ?",me:"Ces paroles, que t'inspirent-elles ?"}
+    ],
+    verses:[
+      {
+        theme:"Pourquoi la souffrance ? (elle ne vient pas de Dieu)",
+        items:[
+          {ref:"Job 34:10",arRef:"أيوب ٣٤:١٠",point:"Dieu ne commet jamais le mal ni l'injustice ; agir avec méchanceté est loin de lui.",use:"quand on accuse Dieu d'être responsable du mal."},
+          {ref:"Jacques 1:13",arRef:"يعقوب ١:١٣",point:"Dieu ne tente personne par le mal ; le mal ne provient pas de lui.",use:"« Si Dieu existe, pourquoi le mal ? » — il n'en est pas la source."},
+          {ref:"Ecclésiaste 9:11",arRef:"جامعة ٩:١١",point:"Le temps et les imprévus atteignent tout le monde — le malheur n'est pas un châtiment ciblé.",use:"face à un drame vécu comme une punition divine."},
+          {ref:"1 Jean 5:19",arRef:"١ يوحنا ٥:١٩",point:"Le monde entier est sous le pouvoir du méchant — voilà la vraie origine de tant de mal.",use:"pour situer la cause réelle, sans accuser Dieu."},
+          {ref:"2 Timothée 3:1-5",arRef:"٢ تيموثاوس ٣:١-٥",point:"Les derniers jours seraient des temps critiques : égoïsme, amour de l'argent, manque d'affection — une description du monde d'aujourd'hui.",use:"« Le monde a toujours été ainsi ? » — c'était annoncé pour notre époque."}
+        ]
+      },
+      {
+        theme:"Pourquoi la mort ?",
+        items:[
+          {ref:"Romains 5:12",arRef:"رومية ٥:١٢",point:"Le péché est entré par un seul homme, et avec lui la mort, qui s'est étendue à toute l'humanité.",use:"« Pourquoi mourons-nous ? » — l'origine, non la volonté de Dieu."}
+        ]
+      },
+      {
+        theme:"L'avenir et l'espérance",
+        items:[
+          {ref:"Révélation 21:4",arRef:"رؤيا ٢١:٤",point:"Dieu essuiera toute larme ; la mort, le deuil, les cris et la douleur ne seront plus.",use:"le verset-phare de l'espérance — garde-le toujours prêt.",star:true},
+          {ref:"Psaume 37:29",arRef:"مزمور ٣٧:٢٩",point:"Les justes posséderont la terre et y habiteront pour toujours.",use:"« Où sera ce monde meilleur ? » — ici, sur la terre."},
+          {ref:"Jérémie 29:11",arRef:"إرميا ٢٩:١١",point:"Dieu nourrit des pensées de paix, pour donner un avenir et une espérance.",use:"pour quelqu'un découragé par l'avenir."},
+          {ref:"2 Pierre 3:9",arRef:"٢ بطرس ٣:٩",point:"Dieu n'est pas lent ; il patiente, ne voulant pas que quiconque périsse, mais que tous se repentent.",use:"« Pourquoi le mal dure-t-il encore ? » — par patience, non par indifférence."}
+        ]
+      },
+      {
+        theme:"Qui est Dieu — son nom, sa fiabilité",
+        items:[
+          {ref:"Psaume 83:18",arRef:"مزمور ٨٣:١٨",point:"Celui dont le nom est Jéhovah est le Très-Haut sur toute la terre.",use:"pour présenter le nom personnel de Dieu, avec douceur."},
+          {ref:"Isaïe 42:8",arRef:"إشعياء ٤٢:٨",point:"Dieu affirme que Jéhovah est son nom et qu'il ne cède sa gloire à aucun autre.",use:"si l'on demande quel est le nom de Dieu."},
+          {ref:"Job 26:7",arRef:"أيوب ٢٦:٧",point:"Il suspend la terre sur le néant — une exactitude frappante pour un texte si ancien.",use:"pour appuyer la confiance dans la Bible (sciences)."}
+        ]
+      },
+      {
+        theme:"Vie, famille, réconfort",
+        items:[
+          {ref:"Proverbes 15:17",arRef:"أمثال ١٥:١٧",point:"Mieux vaut un plat de légumes là où il y a l'amour qu'un festin là où il y a la haine.",use:"sur les valeurs familiales : l'amour vaut plus que la richesse."},
+          {ref:"Philippiens 4:6,7",arRef:"فيلبي ٤:٦،٧",point:"Ne vous inquiétez de rien ; par la prière, la paix de Dieu gardera vos cœurs et vos pensées.",use:"pour réconforter quelqu'un d'anxieux ou accablé."}
+        ]
+      },
+      {
+        theme:"Qui est Jésus ? (souvent un terrain de rencontre)",
+        items:[
+          {ref:"Jean 14:28",arRef:"يوحنا ١٤:٢٨",point:"Jésus déclare lui-même que le Père est plus grand que lui.",use:"terrain commun fort : comme toi, je ne crois pas que Jésus soit le Dieu tout-puissant."},
+          {ref:"1 Timothée 2:5",arRef:"١ تيموثاوس ٢:٥",point:"Il y a un seul Dieu, et un seul intermédiaire entre Dieu et les humains : l'homme Christ Jésus.",use:"« les chrétiens adorent trois dieux ? » — non, un seul Dieu."},
+          {ref:"Jean 17:3",arRef:"يوحنا ١٧:٣",point:"La vie éternelle, c'est connaître le seul vrai Dieu — et Jésus qu'il a envoyé : deux personnes distinctes.",use:"montre que Jésus et Dieu ne sont pas une seule personne."},
+          {ref:"Matthieu 20:28",arRef:"متى ٢٠:٢٨",point:"Jésus est venu pour servir et donner sa vie en rançon pour beaucoup.",use:"présenter son rôle avec douceur, sans débat sur la divinité."}
+        ]
+      },
+      {
+        theme:"La résurrection — revoir nos morts",
+        items:[
+          {ref:"Jean 5:28,29",arRef:"يوحنا ٥:٢٨،٢٩",point:"Tous ceux qui sont dans les tombes entendront sa voix et en sortiront.",use:"l'espérance concrète de revoir un proche décédé."},
+          {ref:"Actes 24:15",arRef:"أعمال ٢٤:١٥",point:"Il y aura une résurrection, celle des justes comme des injustes.",use:"l'espérance n'est pas réservée à une élite."},
+          {ref:"Jean 11:25",arRef:"يوحنا ١١:٢٥",point:"Jésus se présente comme la résurrection et la vie.",use:"pour montrer la source de cette espérance."},
+          {ref:"Job 14:14,15",arRef:"أيوب ١٤:١٤،١٥",point:"Job demande si l'homme revivra après la mort, et exprime sa confiance que Dieu l'appellera de nouveau.",use:"une question ancienne, une réponse pleine d'espoir."}
+        ]
+      }
+    ]
+  },
+  {
+    id:"mots",
+    title:"Mots qui ouvrent les portes",
+    desc:"Petits mots à glisser naturellement. Ils signalent que tu es à l'aise dans leur registre — la confiance s'installe vite.",
+    cards:[
+      {label:"Respect",ar:"نحترم",tr:"nahterem",me:"je respecte — le mot le plus important de toutes ces phrases"},
+      {label:"Sincérité chaleureuse",ar:"والله",tr:"wallah",me:"je le jure (mot courant et chaleureux — n'en abuse pas)"},
+      {label:"Pas de souci",ar:"معليش",tr:"ma3lish",me:"ce n'est rien / pas de problème — pour désamorcer un refus"},
+      {label:"Excuse-moi",ar:"سامحني",tr:"samahni",me:"pardonne-moi (de te déranger) — baisse la garde dès l'ouverture"},
+      {label:"N'est-ce pas ?",ar:"ماشي؟",tr:"machi ?",me:"hein ? / pas vrai ? — invite la personne à acquiescer"},
+      {label:"Adieu chaleureux",ar:"بالتوفيق",tr:"bet-tawfiq",me:"bonne chance / que tout aille bien — pour partir en bons termes"}
+    ]
+  },
+  {
+    id:"sac",
+    title:"Dans mon sac",
+    desc:"À cocher avant de sortir — la liste se souvient de ce qui est prêt. Pensée pour tes matinées de 8h à 10h, la marche, et JW Library qui vide vite la batterie.",
+    checklist:[
+      {group:"L'essentiel spirituel", items:[
+        "Ma Bible — ou JW Library ouvert sur la tablette",
+        "Tablette / téléphone bien chargé · éditions <b>arabe</b> et française dans JW Library",
+        "Les périodiques du moment (Tour de Garde, Réveillez-vous) + tracts d'invitation",
+        "Quelques cartes ou tracts jw.org en arabe à laisser",
+        "Le plan de territoire (ou l'appli territoire de la congrégation)",
+        "Ce guide darija sur l'écran d'accueil"
+      ]},
+      {group:"Pratique & confort", items:[
+        "Batterie externe (power bank) · JW Library vide vite la batterie",
+        "Stylo + un petit carnet",
+        "Petit parapluie (météo de Paris)",
+        "Mouchoirs + gel hydroalcoolique",
+        "Bouteille d'eau",
+        "Pastilles à la menthe",
+        "Chaussures plates confortables · beaucoup de marche",
+        "Pansements anti-ampoules",
+        "Une écharpe / une couche modeste en plus",
+        "Une montre · pour respecter le créneau 8h–10h"
+      ]},
+      {group:"Pour les visites retour", items:[
+        "Carnet de visites : nom, adresse, ce qui l'a intéressé, date du prochain passage",
+        "Les versets clés repérés à l'avance (voir section précédente)",
+        "Une publication à laisser si la personne est réceptive",
+        "Navigo + un peu de monnaie · clés"
+      ]}
+    ]
+  },
+  {
+    id:"terrain",
+    title:"Avant de sortir",
+    desc:"Ce ne sont pas des phrases, mais ça compte autant. Les réalités du terrain auprès d'un public maghrébin et musulman.",
+    notes:[
+      "<b>Toujours à deux</b>, comme d'habitude — et n'entre jamais seule chez quelqu'un, surtout chez un homme. C'est à la fois la pratique normale et un signe de respect culturellement lu comme tel.",
+      "<b>Un homme peut refuser</b> de parler religion avec une femme à la porte. Ce n'est pas un rejet de <i>toi</i> — laisse filer chaleureusement et passe à la suivante.",
+      "<b>Le Ramadan change tout.</b> Le matin, les gens jeûnent et sont fatigués — ton créneau 8–10h tombe différemment. Le vendredi midi, beaucoup d'hommes sont à la mosquée. Adapte tes horaires.",
+      "<b>Tes outils dans leur langue.</b> jw.org et l'appli JW Library proposent du contenu en arabe. Montrer ton téléphone est souvent plus simple que de laisser du papier — vérifie à l'avance quelles options arabes / maghrébines sont disponibles pour pointer la bonne.",
+      "<b>Garde 2–3 versets prêts en arabe</b> pour les questions les plus fréquentes — <i>pourquoi la souffrance, que devient-on à la mort, l'avenir</i> — pour ne pas feuilleter quand quelqu'un se penche vers toi. La formation de ta congrégation t'indiquera les versets habituels."
+    ]
+  }
+];
+
+/* ============ STORAGE (graceful) ============ */
+function loadDone(){
+  try{return JSON.parse(localStorage.getItem('darija_done')||'{}')}catch(e){return {}}
+}
+function saveDone(o){
+  try{localStorage.setItem('darija_done',JSON.stringify(o))}catch(e){}
+}
+let done = loadDone();
+function loadBag(){try{return JSON.parse(localStorage.getItem('darija_bag')||'{}')}catch(e){return {}}}
+function saveBag(o){try{localStorage.setItem('darija_bag',JSON.stringify(o))}catch(e){}}
+let bag = loadBag();
+
+/* ============ RENDER ============ */
+const content = document.getElementById('content');
+const navPills = document.getElementById('navPills');
+let cardIndex = 0;
+
+DATA.forEach((sec,si)=>{
+  // nav pill
+  const pill=document.createElement('button');
+  pill.className='pill';
+  pill.textContent=sec.title;
+  pill.onclick=()=>document.getElementById(sec.id).scrollIntoView({behavior:'smooth'});
+  navPills.appendChild(pill);
+
+  // section
+  const s=document.createElement('section');
+  s.className='section';s.id=sec.id;
+  s.innerHTML=`<div class="section-head">
+      <span class="section-num">${String(si+1).padStart(2,'0')}</span>
+      <span class="section-title">${sec.title}</span>
+    </div>
+    <p class="section-desc">${sec.desc}</p>`;
+
+  // notes
+  if(sec.notes){
+    sec.notes.forEach(n=>{
+      const d=document.createElement('div');d.className='note';d.innerHTML=n;
+      s.appendChild(d);
+    });
+  }
+  // sounds
+  if(sec.sounds){
+    const grid=document.createElement('div');grid.className='sounds';
+    sec.sounds.forEach(so=>{
+      const d=document.createElement('div');d.className='sound';
+      d.innerHTML=`<span class="glyph">${so.g}</span>
+        <div class="sym">${so.s}</div>
+        <div class="how">${so.h}</div>`;
+      grid.appendChild(d);
+    });
+    s.appendChild(grid);
+  }
+  // verses (grouped by theme)
+  if(sec.verses){
+    sec.verses.forEach(grp=>{
+      const h=document.createElement('div');h.className='theme-head';h.textContent=grp.theme;
+      s.appendChild(h);
+      grp.items.forEach(v=>{
+        const d=document.createElement('div');d.className='verse';
+        d.innerHTML=`<div class="verse-top">
+            <span class="verse-ref">${v.ref}</span>
+            <span class="verse-arref">${v.arRef}</span>
+          </div>
+          <div class="verse-point">${v.point}</div>
+          <div class="verse-use"><b>À la porte&nbsp;:</b> ${v.use}</div>`;
+        s.appendChild(d);
+      });
+    });
+  }
+  // cards
+  if(sec.cards){
+    sec.cards.forEach(c=>{
+      const idx=cardIndex++;
+      const d=document.createElement('div');
+      d.className='card'+(done[idx]?' done':'');
+      d.dataset.idx=idx;
+      const labelHtml = c.cue
+        ? `<span class="card-label cue">${c.cue}</span>`
+        : (c.label?`<span class="card-label">${c.label}</span>`:'');
+      d.innerHTML=`${labelHtml}
+        <button class="learned-btn" title="Marquer comme su">✓</button>
+        <div class="arabic">${c.ar}</div>
+        <div class="translit">${c.tr}</div>
+        <div class="meaning">${c.me}</div>`;
+      // reveal on tap in study mode
+      d.querySelector('.arabic').addEventListener('click',()=>{
+        if(document.body.classList.contains('study')) d.classList.toggle('revealed');
+      });
+      [...d.querySelectorAll('.translit,.meaning')].forEach(el=>{
+        el.addEventListener('click',()=>{
+          if(document.body.classList.contains('study')) d.classList.add('revealed');
+        });
+      });
+      // learned toggle
+      d.querySelector('.learned-btn').addEventListener('click',(e)=>{
+        e.stopPropagation();
+        done[idx]=!done[idx];
+        d.classList.toggle('done',done[idx]);
+        saveDone(done);
+        updateProgress();
+      });
+      s.appendChild(d);
+    });
+  }
+  // checklist (bag)
+  if(sec.checklist){
+    sec.checklist.forEach((g,gi)=>{
+      const grp=document.createElement('div');grp.className='check-group';
+      grp.innerHTML=`<div class="check-group-title">${g.group}</div>`;
+      g.items.forEach((it,ii)=>{
+        const key=sec.id+'-'+gi+'-'+ii;
+        const row=document.createElement('div');
+        row.className='check-item'+(bag[key]?' checked':'');
+        row.innerHTML=`<span class="box">✓</span><span class="txt">${it}</span>`;
+        row.addEventListener('click',()=>{
+          bag[key]=!bag[key];
+          row.classList.toggle('checked',bag[key]);
+          saveBag(bag);
+        });
+        grp.appendChild(row);
+      });
+      s.appendChild(grp);
+    });
+  }
+  content.appendChild(s);
+});
+
+/* total card count */
+const TOTAL = cardIndex;
+
+function updateProgress(){
+  const n=Object.values(done).filter(Boolean).length;
+  const t=document.getElementById('progressTxt');
+  if(n===0){t.textContent=`${TOTAL} phrases à apprendre · appuie sur ✓ quand tu en maîtrises une`;}
+  else{t.textContent=`${n} / ${TOTAL} phrases maîtrisées`;}
+}
+updateProgress();
+
+/* study mode */
+function toggleStudy(){
+  document.body.classList.toggle('study');
+  document.getElementById('studyToggle').classList.toggle('on');
+  // un-reveal all when toggling on
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('revealed'));
+}
+
+/* active pill on scroll */
+const secEls=[...document.querySelectorAll('.section')];
+const pills=[...navPills.children];
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const i=secEls.indexOf(en.target);
+      pills.forEach((p,pi)=>p.classList.toggle('on',pi===i));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+secEls.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
